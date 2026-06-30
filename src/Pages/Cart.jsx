@@ -24,10 +24,12 @@ const Cart = () => {
     }
 
     const totalPrice = cartItems?.reduce((total, item) => {
-        total += item.quantity * item.productprice;
-        return total;
+        return total + item.quantity * item.price;
     }, 0);
 
+    const totalQuantity = cartItems.reduce((total, item) => {
+        return total + item.quantity;
+    }, 0);
 
     return (
 
@@ -58,13 +60,17 @@ const Cart = () => {
                                     </td>
 
                                     <td>
-                                        <Image className="thump-img" src={item?.productphoto ?? null} alt={item?.productname ?? " "} />
+                                        <Image
+                                            className="thump-img"
+                                            src={item?.thumbnail ?? null}
+                                            alt={item?.title ?? ""}
+                                        />
                                     </td>
                                     <td>
-                                        {item?.productname ?? " "}
+                                        {item?.title ?? " "}
                                     </td>
                                     <td>
-                                        {item?.productprice ?? 0}
+                                        {item?.price ?? 0}
                                     </td>
                                     <td>
                                         <InputGroup className="mb-3">
@@ -104,7 +110,10 @@ const Cart = () => {
 
                             <tr>
                                 <td colSpan={6} className="text-end">
-                                    <h4>total price:$ {totalPrice}</h4>
+                                    <div className="text-end">
+                                        <h5>Total Quantity: {totalQuantity}</h5>
+                                        <h4>Total Price: ${totalPrice.toFixed(2)}</h4>
+                                    </div>
                                 </td>
                             </tr>
                         </tbody>

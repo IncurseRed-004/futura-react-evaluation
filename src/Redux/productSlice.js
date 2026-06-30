@@ -65,9 +65,12 @@ const productSlice = createSlice({
             state.cartItems = state.cartItems.filter((item) => item.id !== action.payload);
             localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
         },
+        setProducts: (state, action) => {
+            state.products = action.payload;
+        },
 
     }
 })
 
-export const { addProduct, editProduct, deleteProduct, addCartItem, cartItemQuantityIncrement, cartItemQuantityDecrement, removeCartItem } = productSlice.actions;
+export const { addProduct, editProduct, deleteProduct, addCartItem, cartItemQuantityIncrement, cartItemQuantityDecrement, removeCartItem ,setProducts} = productSlice.actions;
 export default productSlice.reducer;

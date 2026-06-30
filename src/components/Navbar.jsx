@@ -11,15 +11,29 @@ import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { userLogout } from "../Redux/userSlice";
 import "./Navbar.css"
+import Form from "react-bootstrap/Form";
+import InputGroup from "react-bootstrap/InputGroup";
 
-function Header() {
-  const {cartItems} = useSelector((state)=> state.productState)
+function Header({ search, setSearch }) {
+  const { cartItems } = useSelector((state) => state.productState)
+
+
+  const totalQuantity = cartItems.reduce((total, item) => {
+    return total + item.quantity;
+  }, 0);
+
   const dispatch = useDispatch();
-  const { isAuthenticated } = useSelector((state) => state.userState);
+
+  const { user, isAuthenticated } = useSelector(
+    (state) => state.userState
+  );
+
   const handleLogout = () => {
-    toast.success("logout successful")
+    toast.success("Logout successful");
     dispatch(userLogout());
-  }
+  };
+
+
 
   return (
     <>
@@ -32,6 +46,17 @@ function Header() {
               <Nav.Link as={Link} to='/'>Home</Nav.Link>
               <Nav.Link as={Link} to='/products'>Product</Nav.Link>
             </Nav>
+
+            <Form className="d-flex mx-auto" style={{ width: "300px" }}>
+              <InputGroup>
+                <Form.Control
+                  type="search"
+                  placeholder="Search products..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </InputGroup>
+            </Form>
 
             <Nav className="ms-auto">
               {!isAuthenticated && (
@@ -47,7 +72,7 @@ function Header() {
 
               <Nav.Link as={Link} to='/cart' className="position-relative">
                 <FaCartShopping size={22} />
-                <span className="cart-count">{cartItems.length }</span>
+                <span className="cart-count">{totalQuantity}</span>
               </Nav.Link>
 
 
@@ -55,12 +80,27 @@ function Header() {
                 <NavDropdown title={<CgProfile size={22} />} id="basic-nav-dropdown">
                   <NavDropdown.Item as={Link} to=''>Purchase Score</NavDropdown.Item>
                   <NavDropdown.Item as={Link} to='/profile'>
-                    Edit Profile 
+                    Edit Profile
                   </NavDropdown.Item>
-                  <NavDropdown.Item as={Link} to='/admin/add-product'>add products</NavDropdown.Item>
-                  <NavDropdown.Item as={Link} to='/admin/list-products'>List Products</NavDropdown.Item>
-                  <NavDropdown.Item as={Link} to='/admin/list-users'>List users</NavDropdown.Item>
-                  <NavDropdown.Divider />
+                  {(user?.role === "admin" || user?.role === "seller") && (
+                    <>
+                      <NavDropdown.Item as={Link} to="/admin/add-product">
+                        Add Products
+                      </NavDropdown.Item>
+
+                      <NavDropdown.Item as={Link} to="/admin/list-products">
+                        List Products
+                      </NavDropdown.Item>
+
+
+                    </>
+                  )}
+                  {user?.role === "admin" && (
+                    <NavDropdown.Item as={Link} to="/admin/list-users">
+                      List Users
+                    </NavDropdown.Item>
+                  )}
+                  
                   <NavDropdown.Item as={Link} onClick={handleLogout} to="/login">
                     Logout
                   </NavDropdown.Item>

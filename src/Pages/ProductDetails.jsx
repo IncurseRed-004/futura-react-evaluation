@@ -3,14 +3,14 @@ import { Card, Col, Row } from "react-bootstrap";
 import { useParams } from "react-router-dom";
 import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch} from "react-redux";
 import { addCartItem } from "../Redux/productSlice";
 import { toast } from "react-toastify";
 
-function ProductDetails({ setCartItems, cartItems }) {
+
+function ProductDetails({ products }) {
 
     const dispatch = useDispatch();
-    const { products } = useSelector((state) => state.productState);
     const { id } = useParams()
 
     const singleProduct = products.find(
@@ -18,8 +18,10 @@ function ProductDetails({ setCartItems, cartItems }) {
     )
 
     const handleAddToCart = () => {
+        if (!singleProduct) return;
+
         dispatch(addCartItem(singleProduct));
-        toast.success(`${singleProduct.productname} added to cart!`);
+        toast.success(`${singleProduct.title} added to cart!`);
     }
 
 
@@ -31,10 +33,10 @@ function ProductDetails({ setCartItems, cartItems }) {
                         <Row>
                             <Col md={5}>
                                 <Card.Img
-                                    src={singleProduct?.productphoto ?? null}
+                                    src={singleProduct?.thumbnail ?? null}
                                     style={{
                                         height: "450px",
-                                        objectFit: "cover"
+                                        objectFit: "contain"
                                     }}
                                 />
                             </Col>
@@ -42,14 +44,22 @@ function ProductDetails({ setCartItems, cartItems }) {
 
                             <Col md={7}>
                                 <Card.Body>
-                                    <h2>{singleProduct?.productname ?? ""}</h2>
+                                    <h2>{singleProduct?.title ?? ""}</h2>
 
                                     <p>
-                                        {singleProduct?.productdescription ?? ""}
+                                        {singleProduct?.description ?? ""}
                                     </p>
 
+                                    <p><strong>Brand:</strong> {singleProduct.brand}</p>
+
+                                    <p><strong>Category:</strong> {singleProduct.category}</p>
+
+                                    <p><strong>Rating:</strong> ⭐ {singleProduct.rating}</p>
+
+                                    <p><strong>Stock:</strong> {singleProduct.stock}</p>
+
                                     <h3>
-                                        ${singleProduct?.productprice ?? ""}
+                                        ${singleProduct?.price ?? ""}
                                     </h3>
 
 

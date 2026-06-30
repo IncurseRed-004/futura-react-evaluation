@@ -1,5 +1,5 @@
 import { Button, Col, Container, Image, Modal, Row, Table } from "react-bootstrap"
-import { useDispatch, useSelector } from "react-redux"
+import { useDispatch } from "react-redux"
 import "./ListProducts.css"
 import { MdDeleteForever, MdEdit } from "react-icons/md";
 import { Link } from "react-router-dom";
@@ -7,8 +7,7 @@ import { useState } from "react";
 import { deleteProduct } from "../Redux/productSlice";
 import { toast } from "react-toastify";
 
-const Listproducts = () => {
-    const { products } = useSelector((state) => state.productState);//to access redux store
+const Listproducts = ({ products }) => {
     const [show, setShow] = useState(false); //modal
     const [deleteProductIndex, setDeleteProductIndex] = useState(null);
     const dispatch = useDispatch();
@@ -56,16 +55,16 @@ const Listproducts = () => {
                                     </td>
 
                                     <td>
-                                        <Image className="thump-img" src={product?.productphoto ?? null} alt={product?.productname ?? " "} />
+                                        <Image className="thump-img" src={product?.thumbnail ?? null} alt={product?.title ?? " "} />
                                     </td>
                                     <td>
-                                        {product?.productname ?? " "}
+                                        {product?.title ?? " "}
                                     </td>
                                     <td>
-                                        {product?.productprice ?? 0}
+                                        {product?.price ?? 0}
                                     </td>
                                     <td>
-                                        {product?.productdescription ?? ""}
+                                        {product?.description ?? ""}
                                     </td>
                                     <td>
                                         <Link to={`/admin/edit-product/${product.id}`}>

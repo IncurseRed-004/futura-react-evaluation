@@ -2,11 +2,13 @@ import React from "react";
 import Banner from "../components/Banner";
 import Products from "./Products";
 
-function Home({products}){
-    return(
+function Home({ products, search }) {
+    return (
         <div>
             <Banner />
-            <Products />        
+            <Products products={products}
+            search={search}
+             />
         </div>
     )
 }
